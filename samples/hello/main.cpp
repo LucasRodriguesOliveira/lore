@@ -1,12 +1,16 @@
-// std
-#include <iostream> // std::cout
-#include <cstdlib>  // EXIT_SUCCESS
-
 // lore
-#include "lore.hpp"
+#include <lore.hpp>
 
-int main() {
-  std::cout << "Hello, world!\n";
+class Hello : public lore::GameEngine {
+public:
+  Hello() : GameEngine{ lore::Config{
+    .title     = "Hello, lore!",
+    .width     = 256,
+    .height    = 144,
+    .pixelSize = 4
+  } } {}
 
-  return EXIT_SUCCESS;
-}
+  void OnUpdate(double) override {}
+};
+
+int main(int argc, const char** argv) { return lore::Start<Hello>(argc, argv); }
