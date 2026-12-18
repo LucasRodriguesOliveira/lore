@@ -1,5 +1,5 @@
-#ifndef LORE_ENGINE_TIMER_HPP
-#define LORE_ENGINE_TIMER_HPP
+#ifndef LORE_ENGINE_TIMER_H
+#define LORE_ENGINE_TIMER_H
 
 #include <chrono> // std::chrono
 
@@ -22,4 +22,4 @@ namespace lore {
   };
 };
 
-#endif // !LORE_ENGINE_TIMER_HPP
+#endif // !LORE_ENGINE_TIMER_H

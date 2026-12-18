@@ -2,42 +2,59 @@
 #define LORE_ENGINE_H
 
 // std
+#include <cstdint>
 #include <stdexcept> // std::invalid_argument
 
 // lore
-#include "lro/Config.hpp"
+#include "Config.hpp"
+#include "Canvas.hpp"
+#include "RGBA.hpp"
+#include "Shapes.hpp"
 
 namespace lore {
   namespace engine {
+    using namespace lore::shape;
+
     class GameEngine {
     private:
       Config config;
+      Canvas canvas;
       bool quit{ false };
 
-    protected:
-      explicit GameEngine(Config config) {
-        if (config.width == 0) {
-          throw std::invalid_argument{ "Invalid screen width value. Cannot be 0 (Zero)." };
-        } else if (config.height == 0) {
-          throw std::invalid_argument{ "Invalid screen height value. Cannot be 0 (Zero)." };
-        } else if (config.pixelSize == 0) {
-          throw std::invalid_argument{ "Invalid screen pixel size value. Cannot be 0 (Zero)." };
-        }
-
-        this->config = config;
+    static Config validateConfig(Config c) {
+      if (c.width == 0) {
+        throw std::invalid_argument{ "Invalid screen width value. Cannot be 0 (Zero)." };
+      } else if (c.height == 0) {
+        throw std::invalid_argument{ "Invalid screen height value. Cannot be 0 (Zero)." };
+      } else if (c.pixelSize == 0) {
+        throw std::invalid_argument{ "Invalid screen pixel size value. Cannot be 0 (Zero)." };
       }
 
-      virtual ~GameEngine();
+      return c;
+    }
+
+    protected:
+      explicit GameEngine(Config config)
+        : config{ validateConfig(config) },
+          canvas{ config.width, config.height } {}
+
+      virtual ~GameEngine() = default;
 
       GameEngine(const GameEngine&) = delete;
       GameEngine& operator=(const GameEngine&) = delete;
 
-      virtual void OnUpdate(double deltaTime);
+      virtual void OnUpdate(double deltaTime) = 0;
       virtual void OnCreate() {}
       virtual void OnDestroy() {}
 
+      void Clear(RGBA color)            { canvas.Clear(color); }
+      void Draw(shape::Point p, RGBA c) { canvas.Draw(p, c); }
+
+      std::uint32_t ScreenWidth() const noexcept { return canvas.Width(); }
+      std::uint32_t ScreenHeight() const noexcept { return canvas.Height(); }
+
     public:
-      void Run() noexcept;
+      void Run();
       void Quit() noexcept { quit = true; }
     };
   };

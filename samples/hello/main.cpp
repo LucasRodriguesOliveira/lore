@@ -1,16 +1,24 @@
 // lore
+#include "lro/Colors.hpp"
+#include "lro/RGBA.hpp"
+#include "lro/Shapes.hpp"
 #include <lore.hpp>
 
-class Hello : public lore::GameEngine {
+using namespace lore;
+
+class Hello : public GameEngine {
 public:
-  Hello() : GameEngine{ lore::Config{
+  Hello() : GameEngine{ {
     .title     = "Hello, lore!",
     .width     = 256,
     .height    = 144,
     .pixelSize = 4
   } } {}
 
-  void OnUpdate(double) override {}
+  void OnUpdate(double) override {
+    Draw(Point{}, LORE_COLOR_WHITE);
+    // Clear(LORE_COLOR_BLACK);
+  }
 };
 
-int main(int argc, const char** argv) { return lore::Start<Hello>(argc, argv); }
+int main(int argc, char** argv) { return Start<Hello>(argc, argv); }
