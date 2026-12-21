@@ -14,3 +14,11 @@ Lightweight Oliveira Rendering Engine. A small 2D engine on top of [owl](https:/
 - An ECS
 - A physics engine
 - A 3D renderer.
+
+# Known Limitations
+
+## Integer Scaling
+
+LORE uses integer scaling to preserve the original pixel dimensions and avoid interpolation artifacts.
+
+When the window dimensions are smaller than the internal canvas, the image may be cropped rather than downscaled. This is an intentional limitation of the current rendering implementation.

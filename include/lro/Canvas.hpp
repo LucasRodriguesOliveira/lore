@@ -16,19 +16,26 @@
 
 namespace lore {
   class Canvas {
-  public:
+  private:
     std::uint32_t width;
     std::uint32_t height;
     std::vector<RGBA> pixels;
 
+  public:
     Canvas(std::uint32_t width, std::uint32_t height)
       : width{ width }, height{ height }, pixels( static_cast<std::size_t>(width) * height ) {}
 
     void Draw(shape::Point p, RGBA color) {
-      static std::uint32_t centerX{ static_cast<std::uint32_t>(width / 2) };
-      static std::uint32_t centerY{ static_cast<std::uint32_t>(height / 2) };
+      if (p.x < 0 || p.y < 0 ||
+          static_cast<std::uint32_t>(p.x) >= width ||
+          static_cast<std::uint32_t>(p.y) >= height) {
+        return;
+      }
 
-      const std::uint32_t index{ p.x + (p.y * width) + centerX + centerY };
+      const std::size_t index{
+        static_cast<std::size_t>(p.y) * width +
+        static_cast<std::size_t>(p.x)
+      };
       pixels[index] = color;
     }
 

@@ -27,16 +27,43 @@ option(LORE_WITH_TEXT "Text support (FreeType)" OFF)
 option(LORE_WITH_AUDIO "Audio support (miniaudio)" OFF)
 
 add_library(lore_compile_options INTERFACE)
-target_compile_options(lore_compile_options INTERFACE -Wall -Wextra)
+target_compile_options(lore_compile_options
+INTERFACE
+  $<$<CXX_COMPILER_ID:GNU>:
+    -Wall
+    -Wextra
+    -Wconversion
+    -Wsign-conversion
+    -Weffc++
+  >
+  $<$<CXX_COMPILER_ID:Clang>:
+    -Wall
+    -Wextra
+    -Wconversion
+    -Wsign-conversion
+  >
+  $<$<CXX_COMPILER_ID:MSVC>:
+    /W4
+    /permissive-
+  >
+)
 
 if(LORE_SANITIZE)
-  target_compile_options(lore_compile_options
-  INTERFACE
-    -fsanitize=address,undefined
-    -fno-omit-frame-pointer)
-  target_link_options(lore_compile_options
-  INTERFACE
-    -fsanitize=address,undefined)
+  if (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(lore_compile_options
+    INTERFACE
+      -fsanitize=address,undefined
+      -fno-omit-frame-pointer
+    )
+    target_link_options(lore_compile_options
+    INTERFACE
+      -fsanitize=address,undefined
+    )
+  else()
+    message(WARNING
+      "LORE_SANITIZE is enabled, but sanitizers are only configured for GCC and Clang."
+    )
+  endif()
 endif()
 
 # dependencies

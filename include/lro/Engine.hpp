@@ -13,8 +13,6 @@
 
 namespace lore {
   namespace engine {
-    using namespace lore::shape;
-
     class GameEngine {
     private:
       Config config;

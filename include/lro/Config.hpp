@@ -8,9 +8,9 @@ namespace lore {
   namespace engine {
     struct Config {
       std::string   title{ "Lore Game Engine" };
-      std::uint32_t width{ 256 };
-      std::uint32_t height{ 144 };
-      std::uint32_t pixelSize{ 4 };
+      std::uint16_t width{ 256 };
+      std::uint16_t height{ 144 };
+      std::uint8_t pixelSize{ 4 };
     };
   };
 };

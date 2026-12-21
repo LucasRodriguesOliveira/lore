@@ -9,10 +9,11 @@
 
 // lro
 #include <lro/Engine.hpp>
+#include "lro/Shapes.hpp"
 
 namespace lore {
-  using namespace engine;
-  using namespace shape;
+  using engine::GameEngine;
+  using shape::Point;
 
   template <std::derived_from<GameEngine> Game>
   int Start(
@@ -23,7 +24,7 @@ namespace lore {
     game.Run();
 
     return EXIT_SUCCESS;
-  } catch (std::exception& e) {
+  } catch (const std::exception& e) {
     std::cerr << "[lore:error] " << e.what() << '\n';
     return EXIT_FAILURE;
   }

@@ -1,7 +1,4 @@
 // lore
-#include "lro/Colors.hpp"
-#include "lro/RGBA.hpp"
-#include "lro/Shapes.hpp"
 #include <lore.hpp>
 
 using namespace lore;
