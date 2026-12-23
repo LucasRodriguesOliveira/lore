@@ -21,23 +21,18 @@ namespace lore {
     std::uint32_t height;
     std::vector<RGBA> pixels;
 
+    void plotHigh(shape::Point a, shape::Point b, RGBA color);
+    void plotLow(shape::Point a, shape::Point b, RGBA color);
+
   public:
     Canvas(std::uint32_t width, std::uint32_t height)
       : width{ width }, height{ height }, pixels( static_cast<std::size_t>(width) * height ) {}
 
-    void Draw(shape::Point p, RGBA color) {
-      if (p.x < 0 || p.y < 0 ||
-          static_cast<std::uint32_t>(p.x) >= width ||
-          static_cast<std::uint32_t>(p.y) >= height) {
-        return;
-      }
-
-      const std::size_t index{
-        static_cast<std::size_t>(p.y) * width +
-        static_cast<std::size_t>(p.x)
-      };
-      pixels[index] = color;
-    }
+    void Draw(shape::Point p, RGBA color);
+    void Draw(shape::Line l, RGBA color);
+    void Draw(shape::Triangle t, RGBA color);
+    void Draw(shape::Rectangle r, RGBA color);
+    void Draw(shape::Circle c, RGBA color);
 
     void Clear(RGBA color = RGBA{ LORE_COLOR_BLACK }) {
       std::fill(std::begin(pixels), std::end(pixels), color);

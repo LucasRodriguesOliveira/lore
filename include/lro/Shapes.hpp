@@ -9,6 +9,28 @@ namespace lore {
       std::int32_t x{};
       std::int32_t y{};
     };
+
+    struct Line {
+      Point a{};
+      Point b{};
+    };
+
+    struct Triangle {
+      Point a{};
+      Point b{};
+      Point c{};
+    };
+
+    struct Rectangle {
+      Point  position; // top-left
+      double width;
+      double height;
+    };
+
+    struct Circle {
+      Point  center;
+      double radius;
+    };
   };
 };
 

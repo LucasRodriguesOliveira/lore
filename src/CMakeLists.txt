@@ -3,7 +3,7 @@
 add_library(lore STATIC
   Engine.cpp
   RGBA.cpp
-  # Canvas.cpp
+  Canvas.cpp
   # Debug.cpp
   # Sprite.cpp
   # Text.cpp

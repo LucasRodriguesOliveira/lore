@@ -14,6 +14,7 @@
 namespace lore {
   using engine::GameEngine;
   using shape::Point;
+  using shape::Line;
 
   template <std::derived_from<GameEngine> Game>
   int Start(

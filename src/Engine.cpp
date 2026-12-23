@@ -1,25 +1,20 @@
 // std
-#include <cstddef>   // std::size_t
 #include <algorithm> // std::clamp
+#include <cstdint>
+#include <span>
 
 // owl
-#include <cstdint>
-#include <exception>
 #include <lro/owl.hpp>
-#include <span>
 
 // lore
 #include "lro/Engine.hpp"
 #include "lro/RGBA.hpp"
 #include "lro/Timer.hpp"
-#include "lro/gfx/BGRA.hpp"
-#include "lro/platform/State.hpp"
-#include "lro/platform/Window.hpp"
 
 namespace lore {
   namespace engine {
     namespace {
-      void blit(owl::platform::Window& window, const Canvas& canvas) {
+      void blit(owl::platform::Window& window, const Canvas& canvas, std::uint8_t pixelSize) {
         const unsigned int canvasW{ canvas.Width() };
         const unsigned int canvasH{ canvas.Height() };
         const unsigned int scale{
@@ -40,11 +35,17 @@ namespace lore {
             };
             const RGBA pixel{ canvas.Pixels()[sourceIndex] };
 
-            window.Draw(
-              x * scale,
-              y * scale,
-              static_cast<owl::gfx::BGRA>(pixel)
-            );
+            for (std::uint32_t py{}; py < pixelSize; py++) {
+              for (std::uint32_t px{}; px < pixelSize; px++) {
+                const std::uint32_t destinationX{ x * pixelSize + px };
+                const std::uint32_t destinationY{ y * pixelSize + py };
+                window.Draw(
+                  destinationX,
+                  destinationY,
+                  static_cast<owl::gfx::BGRA>(pixel)
+                );
+              }
+            }
           }
         }
       }
@@ -73,16 +74,16 @@ namespace lore {
 
         double deltaTime{};
         Timer timer;
-
+        timer.Reset();
         while(!quit && window.BeginFrame()) {
           deltaTime = std::clamp(timer.Elapsed(), 0.0, 0.25);
           timer.Reset();
 
           OnUpdate(deltaTime);
-          blit(window, canvas);
+          blit(window, canvas, config.pixelSize);
           window.Present();
         }
-      } catch (const std::exception&) {
+      } catch (...) {
         OnDestroy();
         throw;
       }

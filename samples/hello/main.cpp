@@ -4,6 +4,9 @@
 using namespace lore;
 
 class Hello : public GameEngine {
+private:
+  Line line{ Point{}, Point{ 256, 144 } };
+
 public:
   Hello() : GameEngine{ {
     .title     = "Hello, lore!",
@@ -13,8 +16,8 @@ public:
   } } {}
 
   void OnUpdate(double) override {
-    Draw(Point{}, LORE_COLOR_WHITE);
-    // Clear(LORE_COLOR_BLACK);
+    Clear(LORE_COLOR_BLACK);
+    Draw(line, LORE_COLOR_WHITE);
   }
 };
 
