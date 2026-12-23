@@ -14,15 +14,28 @@
 namespace lore {
   namespace engine {
     namespace {
+      void drawPixel(owl::platform::Window& window,
+                     std::uint8_t pixelSize,
+                     RGBA pixelColor,
+                     std::uint32_t pixelX,
+                     std::uint32_t pixelY) {
+        for (std::uint32_t py{}; py < pixelSize; py++) {
+          for (std::uint32_t px{}; px < pixelSize; px++) {
+            const std::uint32_t destinationX{ pixelX * pixelSize + px };
+            const std::uint32_t destinationY{ pixelY * pixelSize + py };
+
+            window.Draw(
+              destinationX,
+              destinationY,
+              static_cast<owl::gfx::BGRA>(pixelColor)
+            );
+          }
+        }
+      }
+
       void blit(owl::platform::Window& window, const Canvas& canvas, std::uint8_t pixelSize) {
         const unsigned int canvasW{ canvas.Width() };
         const unsigned int canvasH{ canvas.Height() };
-        const unsigned int scale{
-          std::max(1u, std::min(
-            window.width / canvasW,
-            window.height / canvasH
-          ))
-        };
         const unsigned int visibleWidth{ std::min(canvasW, window.width / 2) };
         const unsigned int visibleHeight{ std::min(canvasH, window.height / 2) };
         const unsigned int sourceX{ (canvasW - visibleWidth) / 2 };
@@ -35,17 +48,7 @@ namespace lore {
             };
             const RGBA pixel{ canvas.Pixels()[sourceIndex] };
 
-            for (std::uint32_t py{}; py < pixelSize; py++) {
-              for (std::uint32_t px{}; px < pixelSize; px++) {
-                const std::uint32_t destinationX{ x * pixelSize + px };
-                const std::uint32_t destinationY{ y * pixelSize + py };
-                window.Draw(
-                  destinationX,
-                  destinationY,
-                  static_cast<owl::gfx::BGRA>(pixel)
-                );
-              }
-            }
+            drawPixel(window, pixelSize, pixel, x, y);
           }
         }
       }

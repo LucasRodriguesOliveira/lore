@@ -1,11 +1,14 @@
 // lore
+#include "lro/Colors.hpp"
 #include <lore.hpp>
 
 using namespace lore;
 
 class Hello : public GameEngine {
 private:
-  Line line{ Point{}, Point{ 256, 144 } };
+  Triangle  triangle{ Point{ 100, 50 }, Point{ 150, 75 }, Point{ 125, 100 } };
+  Rectangle rectangle{ Point{ 50, 50 }, 50, 50 };
+  Circle    circle{ Point{ 75, 75 }, 10 };
 
 public:
   Hello() : GameEngine{ {
@@ -17,7 +20,8 @@ public:
 
   void OnUpdate(double) override {
     Clear(LORE_COLOR_BLACK);
-    Draw(line, LORE_COLOR_WHITE);
+    // Draw(rectangle, LORE_COLOR_WHITE);
+    Draw(circle, LORE_COLOR_CHOCOLATE_PLUM);
   }
 };
 

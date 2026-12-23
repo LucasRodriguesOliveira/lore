@@ -45,9 +45,12 @@ namespace lore {
       virtual void OnCreate() {}
       virtual void OnDestroy() {}
 
-      void Clear(RGBA color)            { canvas.Clear(color); }
-      void Draw(shape::Point p, RGBA c) { canvas.Draw(p, c); }
-      void Draw(shape::Line l, RGBA c)  { canvas.Draw(l, c); }
+      void Clear(RGBA color)                { canvas.Clear(color); }
+      void Draw(shape::Point p, RGBA c)     { canvas.Draw(p, c); }
+      void Draw(shape::Line l, RGBA c)      { canvas.Draw(l, c); }
+      void Draw(shape::Triangle t, RGBA c)  { canvas.Draw(t, c); }
+      void Draw(shape::Rectangle r, RGBA c) { canvas.Draw(r, c); }
+      void Draw(shape::Circle ci, RGBA co)  { canvas.Draw(ci, co); }
 
       std::uint32_t ScreenWidth() const noexcept { return canvas.Width(); }
       std::uint32_t ScreenHeight() const noexcept { return canvas.Height(); }

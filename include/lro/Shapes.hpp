@@ -8,6 +8,10 @@ namespace lore {
     struct Point{
       std::int32_t x{};
       std::int32_t y{};
+
+      Point operator+(const Point& other) {
+        return Point{ other.x + x, other.y + y };
+      }
     };
 
     struct Line {
@@ -23,13 +27,13 @@ namespace lore {
 
     struct Rectangle {
       Point  position; // top-left
-      double width;
-      double height;
+      std::int32_t width;
+      std::int32_t height;
     };
 
     struct Circle {
-      Point  center;
-      double radius;
+      Point        center;
+      std::int32_t radius;
     };
   };
 };

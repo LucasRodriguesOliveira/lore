@@ -23,6 +23,7 @@ namespace lore {
 
     void plotHigh(shape::Point a, shape::Point b, RGBA color);
     void plotLow(shape::Point a, shape::Point b, RGBA color);
+    void jeskoCircle(shape::Circle c, RGBA color);
 
   public:
     Canvas(std::uint32_t width, std::uint32_t height)

@@ -1,13 +1,17 @@
+// std
+#include <cstdint>
+#include <cstdlib>
 
 // lore
 #include "lro/Canvas.hpp"
 #include "lro/Shapes.hpp"
-#include <cstdint>
-#include <cstdlib>
 
 namespace lore {
   using shape::Point;
   using shape::Line;
+  using shape::Triangle;
+  using shape::Rectangle;
+  using shape::Circle;
 
   void Canvas::Draw(Point p, RGBA color) {
     if (p.x < 0 || p.y < 0 ||
@@ -81,7 +85,7 @@ namespace lore {
     const Point& pA{ line.a };
     const Point& pB{ line.b };
 
-    if (abs(pB.y - pA.y) < abs(pB.x - pA.x)) {
+    if (std::abs(pB.y - pA.y) < std::abs(pB.x - pA.x)) {
       if (pA.x > pB.x) {
         plotLow(pB, pA, color);
       } else {
@@ -94,5 +98,66 @@ namespace lore {
         plotHigh(pA, pB, color);
       }
     }
+  }
+
+  void Canvas::Draw(Triangle triangle, RGBA color) {
+    const Line lineA{ triangle.a, triangle.b };
+    const Line lineB{ triangle.b, triangle.c };
+    const Line lineC{ triangle.c, triangle.a };
+
+    Draw(lineA, color);
+    Draw(lineB, color);
+    Draw(lineC, color);
+  }
+
+  void Canvas::Draw(Rectangle rectangle, RGBA color) {
+    const Point pTopLeft{ rectangle.position };
+    const Point pTopRight{ Point{ .x = rectangle.width } + rectangle.position };
+    const Point pBottomLeft{ pTopLeft.x, pTopLeft.y + rectangle.height };
+    const Point pBottomRight{ pTopRight.x, pBottomLeft.y };
+
+    const Line lNorth{ pTopLeft, pTopRight };
+    const Line lWest{ pTopLeft, pBottomLeft };
+    const Line lEast{ pTopRight, pBottomRight };
+    const Line lSouth{ pBottomLeft, pBottomRight };
+
+    Canvas::Draw(lNorth, color);
+    Canvas::Draw(lWest, color);
+    Canvas::Draw(lSouth, color);
+    Canvas::Draw(lEast, color);
+  }
+
+  void Canvas::jeskoCircle(Circle circle, RGBA color) {
+    const Point center{ circle.center };
+    if (circle.radius < 0) {
+      return;
+    }
+
+    int t1{ circle.radius >> 4 };
+    int x{ circle.radius };
+    int y{};
+
+    while( x >= y ) {
+      Canvas::Draw(Point{ center.x + x, center.y + y }, color);
+      Canvas::Draw(Point{ center.x - x, center.y + y }, color);
+      Canvas::Draw(Point{ center.x + x, center.y - y }, color);
+      Canvas::Draw(Point{ center.x - x, center.y - y }, color);
+      Canvas::Draw(Point{ center.x + y, center.y + x }, color);
+      Canvas::Draw(Point{ center.x - y, center.y + x }, color);
+      Canvas::Draw(Point{ center.x + y, center.y - x }, color);
+      Canvas::Draw(Point{ center.x - y, center.y - x }, color);
+
+      t1 += ++y;
+      int t2{ t1 - x };
+
+      if (t2 >= 0) {
+        t1 = t2;
+        x++;
+      }
+    }
+  }
+
+  void Canvas::Draw(Circle circle, RGBA color) {
+    jeskoCircle(circle, color);
   }
 }
