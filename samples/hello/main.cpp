@@ -11,6 +11,9 @@ using namespace lore;
 constexpr unsigned int Width{ 256 };
 constexpr unsigned int Height{ 144 };
 
+// Try changing some values bellow.
+// At the bottom of the class there are a few helper functions, dont't worry. Focus on what happens inside OnUpdate
+
 class Hello : public GameEngine {
 private:
   void drawSmileyFace() {
@@ -24,10 +27,6 @@ private:
     Draw(lowerLip, LORE_COLOR_WHITE);
   }
 
-  void sayHello() {
-
-  }
-
 public:
   Hello() : GameEngine{ {
     .title     = "Hello, Lore!",
@@ -38,6 +37,7 @@ public:
 
   void OnCreate() override {
     std::cout << "Hello, Lore!\n";
+    std::cout << "Have fun with Lore\n";
   }
 
   void OnUpdate(double) override {
