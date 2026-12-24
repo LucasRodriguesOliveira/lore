@@ -2,7 +2,7 @@
 
 Lightweight Oliveira Rendering Engine. A small 2D engine on top of [owl](https://github.com/LucasRodriguesOliveira/owl), inspired by [Javidx9's olc::ConsoleGameEngine.](https://github.com/OneLoneCoder/Javidx9/tree/master/ConsoleGameEngine)
 
-![Hello Lore Sample](http://github.com/LucasRodriguesOliveira/lore/resources/Hello%20Lore%20sample.gif)
+![Hello Lore Sample](https://github.com/LucasRodriguesOliveira/lore/blob/master/resources/Hello%20Lore%20sample.gif)
 
 ## What lore is?
 
