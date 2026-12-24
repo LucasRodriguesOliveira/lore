@@ -16,7 +16,7 @@ namespace lore {
     namespace {
       void drawPixel(owl::platform::Window& window,
                      std::uint8_t pixelSize,
-                     RGBA pixelColor,
+                     owl::gfx::BGRA pixelColor,
                      std::uint32_t pixelX,
                      std::uint32_t pixelY) {
         for (std::uint32_t py{}; py < pixelSize; py++) {
@@ -24,11 +24,7 @@ namespace lore {
             const std::uint32_t destinationX{ pixelX * pixelSize + px };
             const std::uint32_t destinationY{ pixelY * pixelSize + py };
 
-            window.Draw(
-              destinationX,
-              destinationY,
-              static_cast<owl::gfx::BGRA>(pixelColor)
-            );
+            window.Draw(destinationX, destinationY, pixelColor);
           }
         }
       }
@@ -36,8 +32,8 @@ namespace lore {
       void blit(owl::platform::Window& window, const Canvas& canvas, std::uint8_t pixelSize) {
         const unsigned int canvasW{ canvas.Width() };
         const unsigned int canvasH{ canvas.Height() };
-        const unsigned int visibleWidth{ std::min(canvasW, window.width / 2) };
-        const unsigned int visibleHeight{ std::min(canvasH, window.height / 2) };
+        const unsigned int visibleWidth{ std::min(canvasW, window.width / pixelSize) };
+        const unsigned int visibleHeight{ std::min(canvasH, window.height / pixelSize) };
         const unsigned int sourceX{ (canvasW - visibleWidth) / 2 };
         const unsigned int sourceY{ (canvasH - visibleHeight) / 2 };
 
@@ -48,7 +44,7 @@ namespace lore {
             };
             const RGBA pixel{ canvas.Pixels()[sourceIndex] };
 
-            drawPixel(window, pixelSize, pixel, x, y);
+            drawPixel(window, pixelSize, static_cast<owl::gfx::BGRA>(pixel), x, y);
           }
         }
       }
@@ -72,9 +68,9 @@ namespace lore {
 
       quit = false;
 
-      try {
-        OnCreate();
+      OnCreate();
 
+      try {
         double deltaTime{};
         Timer timer;
         timer.Reset();

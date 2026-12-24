@@ -10,6 +10,7 @@
 #include "Canvas.hpp"
 #include "RGBA.hpp"
 #include "Shapes.hpp"
+#include "lro/Colors.hpp"
 
 namespace lore {
   namespace engine {
@@ -45,12 +46,13 @@ namespace lore {
       virtual void OnCreate() {}
       virtual void OnDestroy() {}
 
-      void Clear(RGBA color)                { canvas.Clear(color); }
+      void Clear(RGBA color = LORE_COLOR_BLACK) { canvas.Clear(color); }
       void Draw(shape::Point p, RGBA c)     { canvas.Draw(p, c); }
       void Draw(shape::Line l, RGBA c)      { canvas.Draw(l, c); }
       void Draw(shape::Triangle t, RGBA c)  { canvas.Draw(t, c); }
       void Draw(shape::Rectangle r, RGBA c) { canvas.Draw(r, c); }
       void Draw(shape::Circle ci, RGBA co)  { canvas.Draw(ci, co); }
+      void Fill(shape::Triangle t, RGBA c)  { canvas.Fill(t, c); }
 
       std::uint32_t ScreenWidth() const noexcept { return canvas.Width(); }
       std::uint32_t ScreenHeight() const noexcept { return canvas.Height(); }

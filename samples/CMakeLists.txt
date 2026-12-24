@@ -4,3 +4,4 @@ function(lore_add_sample name)
 endfunction()
 
 lore_add_sample(Hello hello/main.cpp)
+lore_add_sample(Triangle triangle/main.cpp)

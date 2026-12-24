@@ -41,7 +41,7 @@ public:
   }
 
   void OnUpdate(double) override {
-    Clear(0x333333);
+    Clear();
     drawSmileyFace();
     drawHello(Point{ 16, 20 }, 4, 4, LORE_COLOR_GREY_OLIVE);
     drawLore(Point{ Width - 60, Height - 20 }, 4, 4, LORE_COLOR_SCARLET_RUSH);
@@ -89,11 +89,11 @@ private:
   };
 
   void drawHello(Point pos, int size, int gap, RGBA color) {
-    const static std::vector<Line> letterH{ letter_H(Point{ pos.x + size, pos.y }, size) };
-    const static std::vector<Line> letterE{ letter_E(Point{ pos.x + 3 * size + gap, pos.y }, size) };
-    const static std::vector<Line> letterL1{ letter_L(Point{ pos.x + 5 * size + 2 * gap, pos.y }, size) };
-    const static std::vector<Line> letterL2{ letter_L(Point{ pos.x + 7 * size + 3 * gap, pos.y }, size) };
-    const static Circle letterO{ Point{ pos.x + 9 * size + 4 * gap, pos.y }, size };
+    const std::vector<Line> letterH{ letter_H(Point{ pos.x + size, pos.y }, size) };
+    const std::vector<Line> letterE{ letter_E(Point{ pos.x + 3 * size + gap, pos.y }, size) };
+    const std::vector<Line> letterL1{ letter_L(Point{ pos.x + 5 * size + 2 * gap, pos.y }, size) };
+    const std::vector<Line> letterL2{ letter_L(Point{ pos.x + 7 * size + 3 * gap, pos.y }, size) };
+    const Circle letterO{ Point{ pos.x + 9 * size + 4 * gap, pos.y }, size };
 
     drawStrokes(letterH, color);
     drawStrokes(letterE, color);
@@ -103,11 +103,11 @@ private:
   }
 
   void drawLore(Point pos, int size, int gap, RGBA color) {
-    const static std::vector<Line> letterL{ letter_L(Point{ pos.x + size, pos.y }, size) };
-    const static Circle letterO1{ Point{ pos.x + 3 * size + gap, pos.y }, size };
-    const static Circle letterO2{ Point{ pos.x + 5 * size + 2 * gap, pos.y - size / 2 }, size - 1 };
-    const static std::vector<Line> letterR{ letter_R(Point{ pos.x + 1 + 5 * size + 2 * gap, pos.y + 1 }, size) };
-    const static std::vector<Line> letterE{ letter_E(Point{ pos.x + 7 * size + 3 * gap, pos.y }, size) };
+    const std::vector<Line> letterL{ letter_L(Point{ pos.x + size, pos.y }, size) };
+    const Circle letterO1{ Point{ pos.x + 3 * size + gap, pos.y }, size };
+    const Circle letterO2{ Point{ pos.x + 5 * size + 2 * gap, pos.y - size / 2 }, size - 1 };
+    const std::vector<Line> letterR{ letter_R(Point{ pos.x + 1 + 5 * size + 2 * gap, pos.y + 1 }, size) };
+    const std::vector<Line> letterE{ letter_E(Point{ pos.x + 7 * size + 3 * gap, pos.y }, size) };
 
     drawStrokes(letterL, color);
     Draw(letterO1, color);

@@ -1,9 +1,12 @@
 // std
 #include <cstdint>
 #include <cstdlib>
+#include <cmath>
+#include <algorithm>
 
 // lore
 #include "lro/Canvas.hpp"
+#include "lro/RGBA.hpp"
 #include "lro/Shapes.hpp"
 
 namespace lore {
@@ -112,8 +115,8 @@ namespace lore {
 
   void Canvas::Draw(Rectangle rectangle, RGBA color) {
     const Point pTopLeft{ rectangle.position };
-    const Point pTopRight{ Point{ .x = rectangle.width } + rectangle.position };
-    const Point pBottomLeft{ pTopLeft.x, pTopLeft.y + rectangle.height };
+    const Point pTopRight{ Point{ .x = rectangle.width - 1 } + rectangle.position };
+    const Point pBottomLeft{ pTopLeft.x, pTopLeft.y + rectangle.height - 1 };
     const Point pBottomRight{ pTopRight.x, pBottomLeft.y };
 
     const Line lNorth{ pTopLeft, pTopRight };
@@ -127,6 +130,10 @@ namespace lore {
     Canvas::Draw(lEast, color);
   }
 
+  /**
+   * @about Jesko's Midpoint circle algorithm
+   * @see https://en.wikipedia.org/wiki/Midpoint_circle_algorithm
+   */
   void Canvas::jeskoCircle(Circle circle, RGBA color) {
     const Point center{ circle.center };
     if (circle.radius < 0) {
@@ -159,5 +166,59 @@ namespace lore {
 
   void Canvas::Draw(Circle circle, RGBA color) {
     jeskoCircle(circle, color);
+  }
+
+  double length(Point a, Point b) {
+    return std::sqrt(std::pow(b.x - a.x, 2) + std::pow(b.y - a.y, 2));
+  }
+
+  Point midpoint(Point a, Point b) {
+    return Point{
+      (a.x + b.x) / 2,
+      (a.y + b.y) / 2
+    };
+  }
+
+  // Shoelace method
+  double triangleArea(Triangle t) {
+    const Point& a{ t.a };
+    const Point& b{ t.b };
+    const Point& c{ t.c };
+
+    return std::abs(
+        a.x * (b.y - c.y)
+      + b.x * (c.y - a.y)
+      + c.x * (a.y - b.y)
+    ) / 2.0;
+  }
+
+  // Pineda's edge function
+  int edgeFunction(const Point& a, const Point& b, const Point& c) {
+    return (c.x - a.x) * (b.y - a.y) - (c.y - a.y) * (b.x - a.x);
+  }
+
+  void Canvas::Fill(Triangle triangle, RGBA color) {
+    const int minX{ std::min(std::min(triangle.a.x, triangle.b.x), triangle.c.x) };
+    const int maxX{ std::max(std::max(triangle.a.x, triangle.b.x), triangle.c.x) };
+    const int minY{ std::min(std::min(triangle.a.y, triangle.b.y), triangle.c.y) };
+    const int maxY{ std::max(std::max(triangle.a.y, triangle.b.y), triangle.c.y) };
+
+    // const int boundWidth{ static_cast<int>(length(Point{ minX, minY }, Point{ maxX, minY })) };
+    // const int boundHeight{ static_cast<int>(length(Point{ minX, minY }, Point{ minX, maxY })) };
+
+    for (int x{ minX }; x < maxX; x++) {
+      for (int y{ minY }; y < maxY; y++) {
+        bool inside{ true };
+        const Point p{ x, y };
+
+        inside &= (edgeFunction(triangle.a, triangle.b, p) >= 0);
+        inside &= (edgeFunction(triangle.b, triangle.c, p) >= 0);
+        inside &= (edgeFunction(triangle.c, triangle.a, p) >= 0);
+
+        if (inside) {
+          Draw(p, color);
+        }
+      }
+    }
   }
 }
