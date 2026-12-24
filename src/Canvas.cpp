@@ -152,7 +152,7 @@ namespace lore {
 
       if (t2 >= 0) {
         t1 = t2;
-        x++;
+        x--;
       }
     }
   }

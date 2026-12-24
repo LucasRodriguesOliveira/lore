@@ -12,6 +12,14 @@ namespace lore {
       Point operator+(const Point& other) {
         return Point{ other.x + x, other.y + y };
       }
+
+      Point operator+(const int increase) {
+        return Point{ x + increase, y + increase };
+      }
+
+      Point operator*(const int scale) {
+        return Point{ x * scale, y * scale };
+      }
     };
 
     struct Line {
