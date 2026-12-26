@@ -53,6 +53,8 @@ namespace lore {
       void Draw(shape::Rectangle r, RGBA c) { canvas.Draw(r, c); }
       void Draw(shape::Circle ci, RGBA co)  { canvas.Draw(ci, co); }
       void Fill(shape::Triangle t, RGBA c)  { canvas.Fill(t, c); }
+      void Fill(shape::Rectangle r, RGBA c) { canvas.Fill(r, c); }
+      void Fill(shape::Circle ci, RGBA co)  { canvas.Fill(ci, co); }
 
       std::uint32_t ScreenWidth() const noexcept { return canvas.Width(); }
       std::uint32_t ScreenHeight() const noexcept { return canvas.Height(); }

@@ -36,6 +36,8 @@ namespace lore {
     void Draw(shape::Circle c, RGBA color);
 
     void Fill(shape::Triangle t, RGBA color);
+    void Fill(shape::Rectangle r, RGBA color);
+    void Fill(shape::Circle c, RGBA color);
 
     void Clear(RGBA color = RGBA{ LORE_COLOR_BLACK }) {
       std::fill(std::begin(pixels), std::end(pixels), color);

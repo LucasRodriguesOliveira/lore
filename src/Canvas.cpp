@@ -221,4 +221,30 @@ namespace lore {
       }
     }
   }
+
+  void Canvas::Fill(Rectangle rect, RGBA color) {
+    const Point pTopLeft{ rect.position };
+    const Point pTopRight{ Point{ .x = rect.width - 1 } + rect.position };
+    const Point pBottomLeft{ pTopLeft.x, pTopLeft.y + rect.height - 1 };
+    const Point pBottomRight{ pTopRight.x, pBottomLeft.y };
+
+    Triangle t1{ pTopLeft, pBottomLeft, pBottomRight };
+    Triangle t2{ pTopLeft, pBottomRight, pTopRight };
+
+    Canvas::Fill(t1, color);
+    Canvas::Fill(t2, color);
+  }
+
+  void Canvas::Fill(Circle circle, RGBA color) {
+    const int& radius{ circle.radius };
+    const int  radiusSquared{ radius * radius };
+
+    for (int y{ -radius }; y <= radius; y++) {
+      const int x{ static_cast<int>(std::sqrt(radiusSquared - y*y)) };
+
+      for (int dx{ -x }; dx <= x; dx++) {
+        Draw(Point{ circle.center.x + dx, circle.center.y + y }, color);
+      }
+    }
+  }
 }
