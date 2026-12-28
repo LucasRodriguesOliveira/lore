@@ -67,7 +67,7 @@ namespace lore {
       };
 
       input::KeyState GetMouse(std::size_t code) const noexcept {
-        if (code >= mouse.size()) {
+        if ((code - BTN_LEFT) >= mouse.size()) {
           return input::KeyState{};
         }
 

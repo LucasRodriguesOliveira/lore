@@ -26,7 +26,8 @@ private:
   } player{};
 
   const int SPEED{ 100 };
-  std::size_t colorCount{};
+  std::size_t fillColorCount{};
+  std::size_t borderColorCount{};
   std::array<lore::Color, 10> colors{
     LORE_COLOR_WHITE,
     LORE_COLOR_SCARLET_RUSH,
@@ -64,10 +65,18 @@ private:
     player.shape.position.y = y;
 
     if (GetKey(KEY_SPACE).pressed) {
-      player.fillColor = colors[colorCount++];
+      player.fillColor = colors[fillColorCount++];
 
-      if (colorCount >= colors.size()) {
-        colorCount = 0;
+      if (fillColorCount >= colors.size()) {
+        fillColorCount = 0;
+      }
+    }
+
+    if (GetMouse(BTN_LEFT).pressed) {
+      player.borderColor = colors[borderColorCount++];
+
+      if (borderColorCount >= colors.size()) {
+        borderColorCount = 0;
       }
     }
 
@@ -88,8 +97,11 @@ public:
     std::cout << "Hello, Lore!\n";
     std::cout << "Have fun with Lore\n";
 
-    std::cout << "Use the arrow keys to move the player\n"
-      << "And the spacebar to change colors\n";
+    std::cout << "\nInstructions:\n"
+      << "\tArrow keys: Move the player\n"
+      << "\tSpacebar: Change fill color\n"
+      << "\tMouse Left button: Change border color\n"
+      << "\tEsc: Close window\n";
   }
 
   void OnUpdate(double deltaTime) override {

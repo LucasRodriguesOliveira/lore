@@ -83,6 +83,13 @@ namespace lore {
             [](const owl::platform::KeyState& key) {
               return input::KeyState{ key };
             });
+          std::ranges::transform(
+            input.mouseBtns,
+            mouse.begin(),
+            [](const owl::platform::KeyState& button) {
+              return input::KeyState{ button };
+            }
+          );
           mouseX = input.mousePos.first;
           mouseY = input.mousePos.second;
 
