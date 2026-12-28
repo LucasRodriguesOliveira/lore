@@ -4,6 +4,8 @@ Lightweight Oliveira Rendering Engine. A small 2D engine on top of [owl](https:/
 
 ![Hello Lore Sample](https://github.com/LucasRodriguesOliveira/lore/blob/master/resources/Hello%20Lore%20sample.gif)
 
+![Input Sample](https://github.com/LucasRodriguesOliveira/lore/blob/master/resources/Input.gif)
+
 ## What lore is?
 
 - A pixel engine: a low-resolution canvas of RGB pixels, scaled up to the window
