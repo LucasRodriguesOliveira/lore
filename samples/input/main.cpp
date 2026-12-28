@@ -15,15 +15,26 @@ constexpr unsigned int Height{ 144 };
 class Demo : public GameEngine {
 private:
   struct Player {
-    Rectangle   shape{ Point{ (Width / 2) - 25, (Height / 2) - 25 }, 50, 50 };
-    lore::Color fillColor{ LORE_COLOR_WHITE };
-    lore::Color borderColor{ LORE_COLOR_GRAPHITE };
+    double x{};
+    double y{};
 
-    void Move(int x, int y) {
-      shape.position.x = x;
-      shape.position.y = y;
+    Rectangle   shape{};
+    lore::Color fillColor{};
+    lore::Color borderColor{};
+
+    Player(int x, int y, int w, int h, lore::Color fill, lore::Color border)
+      : x{ static_cast<double>(x) }, y{ static_cast<double>(y) },
+        shape{ Point{ x - ( w / 2 ), y - ( h / 2 ) }, w, h },
+        fillColor{ fill }, borderColor{ border } {}
+
+    void Move(double dx, double dy) {
+      x += dx;
+      y += dy;
+
+      shape.position.x = static_cast<int>(x);
+      shape.position.y = static_cast<int>(y);
     }
-  } player{};
+  } player{ Width / 2, Height / 2, 25, 25, LORE_COLOR_WHITE, LORE_COLOR_WHITE };
 
   const int SPEED{ 100 };
   std::size_t fillColorCount{};
@@ -42,27 +53,15 @@ private:
   };
 
   void handleInput(double deltaTime) {
-    int x{ player.shape.position.x };
-    int y{ player.shape.position.y };
+    double x{};
+    double y{};
 
-    if (GetKey(KEY_UP).held) {
-      y -= static_cast<int>(SPEED * deltaTime);
-    }
+    if (GetKey(KEY_UP).held)    y -= SPEED * deltaTime;
+    if (GetKey(KEY_DOWN).held)  y += SPEED * deltaTime;
+    if (GetKey(KEY_RIGHT).held) x += SPEED * deltaTime;
+    if (GetKey(KEY_LEFT).held)  x -= SPEED * deltaTime;
 
-    if (GetKey(KEY_DOWN).held) {
-      y += static_cast<int>(SPEED * deltaTime);
-    }
-
-    if (GetKey(KEY_RIGHT).held) {
-      x += static_cast<int>(SPEED * deltaTime);
-    }
-
-    if (GetKey(KEY_LEFT).held) {
-      x -= static_cast<int>(SPEED * deltaTime);
-    }
-
-    player.shape.position.x = x;
-    player.shape.position.y = y;
+    player.Move(x, y);
 
     if (GetKey(KEY_SPACE).pressed) {
       player.fillColor = colors[fillColorCount++];
