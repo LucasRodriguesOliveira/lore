@@ -5,3 +5,4 @@ endfunction()
 
 lore_add_sample(Hello hello/main.cpp)
 lore_add_sample(Fill fill/main.cpp)
+lore_add_sample(Input input/main.cpp)

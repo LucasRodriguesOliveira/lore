@@ -206,8 +206,8 @@ namespace lore {
     // const int boundWidth{ static_cast<int>(length(Point{ minX, minY }, Point{ maxX, minY })) };
     // const int boundHeight{ static_cast<int>(length(Point{ minX, minY }, Point{ minX, maxY })) };
 
-    for (int x{ minX }; x < maxX; x++) {
-      for (int y{ minY }; y < maxY; y++) {
+    for (int x{ minX }; x <= maxX; x++) {
+      for (int y{ minY }; y <= maxY; y++) {
         bool inside{ true };
         const Point p{ x, y };
 

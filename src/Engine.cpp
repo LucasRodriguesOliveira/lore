@@ -8,6 +8,7 @@
 
 // lore
 #include "lro/Engine.hpp"
+#include "lro/Input.hpp"
 #include "lro/RGBA.hpp"
 #include "lro/Timer.hpp"
 
@@ -75,6 +76,16 @@ namespace lore {
         Timer timer;
         timer.Reset();
         while(!quit && window.BeginFrame()) {
+          const owl::platform::Input& input{ window.GetInput() };
+          std::ranges::transform(
+            input.keys,
+            keys.begin(),
+            [](const owl::platform::KeyState& key) {
+              return input::KeyState{ key };
+            });
+          mouseX = input.mousePos.first;
+          mouseY = input.mousePos.second;
+
           deltaTime = std::clamp(timer.Elapsed(), 0.0, 0.25);
           timer.Reset();
 

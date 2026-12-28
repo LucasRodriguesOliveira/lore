@@ -2,15 +2,20 @@
 #define LORE_ENGINE_H
 
 // std
+#include <array>
 #include <cstdint>
 #include <stdexcept> // std::invalid_argument
+
+// linux
+#include <linux/input-event-codes.h>
 
 // lore
 #include "Config.hpp"
 #include "Canvas.hpp"
 #include "RGBA.hpp"
 #include "Shapes.hpp"
-#include "lro/Colors.hpp"
+#include "Colors.hpp"
+#include "Input.hpp"
 
 namespace lore {
   namespace engine {
@@ -18,7 +23,14 @@ namespace lore {
     private:
       Config config;
       Canvas canvas;
+
       bool quit{ false };
+
+      std::array<input::KeyState, KEY_MAX + 1> keys{};
+      std::array<input::KeyState, 5> mouse{};
+
+      int mouseX{};
+      int mouseY{};
 
     static Config validateConfig(Config c) {
       if (c.width == 0) {
@@ -45,6 +57,30 @@ namespace lore {
       virtual void OnUpdate(double deltaTime) = 0;
       virtual void OnCreate() {}
       virtual void OnDestroy() {}
+
+      input::KeyState GetKey(std::size_t code) const noexcept {
+        if (code >= keys.size()) {
+          return input::KeyState{};
+        }
+
+        return keys[code];
+      };
+
+      input::KeyState GetMouse(std::size_t code) const noexcept {
+        if (code >= mouse.size()) {
+          return input::KeyState{};
+        }
+
+        return mouse[code - BTN_LEFT];
+      }
+
+      int MouseX() const noexcept {
+        return mouseX;
+      }
+
+      int MouseY() const noexcept {
+        return mouseY;
+      }
 
       void Clear(RGBA color = LORE_COLOR_BLACK) { canvas.Clear(color); }
       void Draw(shape::Point p, RGBA c)     { canvas.Draw(p, c); }
